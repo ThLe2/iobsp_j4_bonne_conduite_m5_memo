@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche mémo — Le dispositif de contrôle</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}
+.enc p,.cols p{margin:6px 0}.enc.ok{background:#F1F7F3;border-left-color:var(--ok)}.enc.ok .t{color:var(--ok)}
+.cols{display:grid;gap:14px;margin:16px 0}.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}.cols.c5,.cols.c6{grid-template-columns:repeat(3,1fr)}
+.cols>div>.enc{margin:0;height:100%}.cols table{margin:0}
+p.src{font-size:12.5px;color:var(--gris-moyen);line-height:1.5}
+td,th{vertical-align:top}
+@media(max-width:760px){.cols.c2,.cols.c3,.cols.c4,.cols.c5,.cols.c6{grid-template-columns:1fr}}
+table.frise{table-layout:fixed;font-size:13px}.enc h3{margin:2px 0 8px;font-family:Georgia,serif;color:var(--prune-fonce);font-size:16px}
+.cols>div>.enc{margin:0}
+</style></head><body>
+<header class="bandeau"><div class="wrap"><div class="chapitre">IOBSP NIVEAU 2 · BLOC 2 · JOURNÉE 4 — MODULE 5</div><h1>Le dispositif de contrôle</h1><p class="sous">Fiche mémo détaillée — ACPR, DGCCRF, ORIAS, associations professionnelles et contrôle interne</p></div></header>
+<main class="wrap"><a class="dl" href="J4_M5_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<h2>1 · Quatre échelons</h2>
+<div class="cols c4"><div><div class="enc"><h3>L&#x27;association</h3><p><b>Vérifie et accompagne</b><br>Courtiers et leurs mandataires · adhésion obligatoire</p></div></div><div><div class="enc"><h3>L&#x27;ORIAS</h3><p><b>Immatricule</b><br>Registre unique, public. Ni contrôle ni sanction</p></div></div><div><div class="enc"><h3>L&#x27;ACPR</h3><p><b>Contrôle et sanctionne</b><br>Peut assujettir tout IOBSP. Sanctions: L. 612-41</p></div></div><div><div class="enc"><h3>La DGCCRF</h3><p><b>Surveille les pratiques</b><br>Code de la consommation · amendes administratives</p></div></div></div>
+<h2>2 · L&#x27;ORIAS — celui qui immatricule</h2>
+<table><thead><tr><th><b>Point</b></th><th><b>Contenu</b></th></tr></thead><tbody><tr><td><b>Rôle</b></td><td>Tient le <b>registre unique</b> de l&#x27;article <b>L. 546-1</b> C. mon. fin. · vérifie que les conditions d&#x27;accès sont réunies · <b>publie</b></td></tr><tr><td><b>Ce qu&#x27;il n&#x27;est PAS</b></td><td>Ni une autorité de contrôle de l&#x27;activité quotidienne, ni une instance disciplinaire. <b>Il ne sanctionne pas</b></td></tr><tr><td><b>Portée</b></td><td>Une <b>porte d&#x27;entrée</b>: sans immatriculation, pas d&#x27;exercice — et le défaut d&#x27;immatriculation est un délit puni de <b>2 ans et 6 000</b> <b>€</b> (art. L. 546-4)</td></tr><tr><td><b>Conséquence pratique</b></td><td>Le registre est <b>PUBLIC</b>: le client peut vérifier en ligne. C&#x27;est pourquoi l&#x27;article R. 519-20 impose de communiquer son numéro</td></tr></tbody></table>
+<h2>3 · L&#x27;ACPR et la DGCCRF</h2>
+<table><thead><tr><th><b>Autorité</b></th><th><b>Champ</b></th><th><b>Ce qu&#x27;elle regarde et prononce</b></th></tr></thead><tbody><tr><td><b>ACPR</b></td><td>Article <b>L. 612-2</b>: le <b>I</b> vise les <b>ÉTABLISSEMENTS</b>, le <b>II</b> vise notamment les <b>INTERMÉDIAIRES</b>. Elle peut <b>assujettir à</b> <b>son contrôle tout IOBSP</b></td><td>La conformité de la <b>pratique professionnelle</b> au code monétaire et financier. Sanctions disciplinaires: <b>art. L. 612-41</b> — et non L. 612-39</td></tr><tr><td><b>DGCCRF</b></td><td>Le respect du <b>code de la consommation</b></td><td>Publicités, information précontractuelle, mentions obligatoires, pratiques commerciales. Prononce les <b>amendes administratives</b></td></tr></tbody></table>
+<div class="enc"><span class="t">UNE CONFUSION À ÉVITER</span><p>Les deux autorités peuvent s&#x27;intéresser <b>au même document</b>: l&#x27;ACPR sous l&#x27;angle du code monétaire et financier, la DGCCRF sous celui du code de la consommation. <b>Deux codes, deux autorités, un seul document</b> — et un cumul possible (module 4).</p></div>
+<h2>4 · Les associations professionnelles agréées</h2>
+<p class="src"><i>Loi n° 2021-402 du 8 avril 2021 relative à la réforme du courtage · C. mon. fin., section 5, art. L. 519-11 à L. 519-17 · art. R. 519-13.</i></p>
+<table><thead><tr><th><b>Point</b></th><th><b>Contenu</b></th></tr></thead><tbody><tr><td><b>Qui doit adhérer</b></td><td>Les <b>COURTIERS</b> en opérations de banque et en services de paiement <b>et leurs mandataires</b>. <b>Pas les mandataires</b> <b>d&#x27;établissements</b></td></tr><tr><td><b>Depuis quand</b></td><td>L&#x27;adhésion <b>conditionne l&#x27;immatriculation à l&#x27;ORIAS</b> depuis le <b>1 er avril 2022</b></td></tr><tr><td><b>Constitutionnalité</b></td><td>Dispositif déclaré <b>conforme</b> par la décision <b>n° 2022-1015 QPC du 21 octobre 2022</b></td></tr><tr><td><b>Missions de vérification</b></td><td>Conditions d&#x27;accès et d&#x27;exercice, et respect des exigences professionnelles: <b>honorabilité</b> · <b>capacité professionnelle</b> · <b>RC</b> <b>professionnelle</b> · <b>garantie financière</b> · <b>formation continue</b></td></tr><tr><td><b>Missions d&#x27;accompagnement</b></td><td>Notamment la mise à disposition d&#x27;un <b>service de médiation</b></td></tr><tr><td><b>Son propre agrément</b></td><td>Délivré par l&#x27; <b>ACPR</b>, qui vérifie sa <b>représentativité</b>, la compétence et l&#x27;honorabilité de ses représentants légaux et administrateurs, l&#x27; <b>impartialité de sa gouvernance</b> et son <b>aptitude</b> à assurer ses missions. L&#x27;ACPR peut <b>retirer l&#x27;agrément</b></td></tr></tbody></table>
+<div class="enc al"><span class="t">LE POINT À CONNAÎTRE SUR LE SECRET PROFESSIONNEL</span><p>Les représentants légaux, administrateurs, personnels et préposés de l&#x27;association sont tenus au <b>secret professionnel</b>, sous les peines des articles 226-13 et 226-14 du code pénal.<br><b>Mais ce secret n&#x27;est opposable NI À L&#x27;ORIAS, NI À L&#x27;ACPR.</b> Ce que l&#x27;association constate peut remonter.</p></div>
+<div class="enc ok"><span class="t">LA LOGIQUE DU DISPOSITIF</span><p>Le législateur a créé un <b>premier filtre</b>, plus proche du terrain que l&#x27;ACPR, capable de vérifier chaque année ce qu&#x27;une autorité nationale ne peut pas contrôler sur des dizaines de milliers d&#x27;intermédiaires.</p></div>
+<h2>5 · Le contrôle interne — LE POINT DÉCISIF</h2>
+<div class="enc al"><p><b>CE QUE LA PLUPART DES SUPPORTS PRÉSENTENT À L&#x27;ENVERS</b></p><p><b>L&#x27;arrêté du 3 novembre 2014 NE S&#x27;APPLIQUE PAS aux IOBSP.</b><br>Son intitulé vise le contrôle interne <b>des entreprises du secteur de la banque, des services de paiement et des services d&#x27;investissement soumises au</b> <b>contrôle de l&#x27;ACPR</b>, et son <b>article 1 er</b> énumère les assujettis: <b>établissements de crédit · sociétés de financement · entreprises d&#x27;investissement ·</b> <b>établissements de paiement · établissements de monnaie électronique</b>.<br><b>L&#x27;intermédiaire en opérations de banque n&#x27;y figure pas.</b></p></div>
+<p><b>Alors pourquoi le programme le cite-t-il ?</b> Parce qu&#x27;il atteint l&#x27;IOBSP <b>indirectement</b>, et c&#x27;est la <b>position ACPR 2013-P-01</b> qui fait le pont.</p>
+<div class="cols c2"><div><div class="enc"><p><b>Le MANDATAIRE</b><br>Il agit <b>de manière durable et habituelle pour le compte de</b><br><b>l&#x27;établissement</b>, en vertu d&#x27;un mandat.<br>Il entre dans le périmètre de l&#x27; <b>externalisation de prestations de services</b> <b>essentielles</b>, au sens des points <b>q et r de l&#x27;article 10</b> de l&#x27;arrêté.<br><b>→ L&#x27;établissement doit l&#x27;encadrer, le contrôler, obtenir des informations</b> <b>sur son activité.</b></p></div></div><div><div class="enc"><p><b>Le COURTIER</b><br>Il est mandaté par <b>ses clients</b>, non par l&#x27;établissement: il <b>n&#x27;entre pas</b> dans le périmètre de l&#x27;externalisation.<br><b>Mais</b> les <b>opérations conclues par son intermédiaire</b> relèvent du <b>dispositif</b> <b>de contrôle interne de l&#x27;établissement</b>, qui reste responsable des crédits qu&#x27;il octroie et de la conformité des opérations qu&#x27;il enregistre.</p></div></div></div>
+<div class="enc ci"><span class="t">LA FORMULE JUSTE — À RETENIR MOT POUR MOT</span><p><b>L&#x27;arrêté ne vous est pas applicable, mais il vous atteint.</b> Votre mandant ou votre partenaire, lui, y est soumis — et il répercutera sur vous ses propres obligations. En pratique, c&#x27;est votre banque qui vous demandera procédures, justificatifs et reportings: <b>non parce que la loi vous les impose, mais parce</b> <b>qu&#x27;elle les lui impose</b>.</p></div>
+<h2>6 · Les trois niveaux de contrôle</h2>
+<table><thead><tr><th><b>Niveau</b></th><th><b>Qui l&#x27;exerce</b></th><th><b>Objet</b></th></tr></thead><tbody><tr><td><b>Premier</b></td><td>Les <b>opérationnels eux-mêmes</b>, dans le déroulement des opérations</td><td>L&#x27;autocontrôle</td></tr><tr><td><b>Deuxième</b></td><td>Des <b>personnes distinctes</b> des opérationnels</td><td>La vérification de la conformité des opérations</td></tr><tr><td><b>Troisième</b></td><td>Une <b>fonction indépendante</b> — l&#x27;audit interne</td><td>Le <b>contrôle périodique</b> du dispositif lui-même</td></tr></tbody></table>
+<div class="enc"><p><b>UNE MODIFICATION TRÈS RÉCENTE — ART. 12 DE L&#x27;ARRÊTÉ</b></p><p>Rédaction en vigueur issue de l&#x27; <b>arrêté du 29 juillet 2026</b>, applicable depuis le <b>2 août 2026</b>. Tout support antérieur est <b>périmé</b> sur ce point: vérifier avant chaque session.</p></div>
+<div class="enc"><span class="t">UNE LOGIQUE TRANSPOSABLE MÊME SANS Y ÊTRE TENU</span><p>Celui qui <b>fait</b> ne peut pas être le seul à <b>vérifier</b>; celui qui vérifie au quotidien ne peut pas être le seul à <b>évaluer le dispositif</b>.</p></div>
+<h2>7 · Ce qu&#x27;un contrôle regarde, dans l&#x27;ordre</h2>
+<table><thead><tr><th><b>Ordre</b></th><th><b>Objet</b></th></tr></thead><tbody><tr><td><b>1. Les supports</b></td><td>Publicités, plaquettes, site, courriels, correspondances — mentions de l&#x27;article <b>R. 519-24</b>. <b>Visible sans rien demander</b>: premier constat, et le plus facile</td></tr><tr><td><b>2. Le statut</b></td><td>Immatriculation du cabinet <b>et de ses mandataires</b> · catégorie · honorabilité · capacité professionnelle · RC professionnelle · garantie financière le cas échéant</td></tr><tr><td><b>3. Les dossiers</b></td><td>Recueil, explications, mise en garde, formalisation, conservation — <b>la traçabilité</b></td></tr><tr><td><b>4. La rémunération</b></td><td>Ce qui a été perçu, <b>de qui</b>, et surtout <b>QUAND</b> — au regard de l&#x27;article <b>L. 519-6</b></td></tr></tbody></table>
+<p><b>Cette liste n&#x27;est rien d&#x27;autre que le sommaire de la journée.</b> Le contrôle ne vérifie que ce qui a été étudié.</p>
+<div class="enc"><p><b>CE QUI TOMBE À L&#x27;EXAMEN</b></p><p>• <b>ORIAS</b>: immatricule et publie (L. 546-1). <b>Ne contrôle pas, ne sanctionne pas.</b><br>• <b>ACPR</b>: peut assujettir tout IOBSP à son contrôle. Sanctions: <b>L. 612-41</b>.<br>• <b>DGCCRF</b>: code de la consommation, amendes administratives.<br>• <b>Association professionnelle agréée</b>: obligatoire pour les <b>courtiers et leurs mandataires</b>, condition de l&#x27;immatriculation depuis le <b>1 er avril 2022</b> · conforme à la Constitution (2022-1015 QPC).<br>• Ses missions: <b>vérification</b> (honorabilité, capacité, RC pro, garantie financière, formation continue) et <b>accompagnement</b> (médiation). Agréée par l&#x27; <b>ACPR</b>.<br>• Son secret professionnel <b>n&#x27;est opposable ni à l&#x27;ORIAS ni à l&#x27;ACPR</b>.<br>• <b>L&#x27;arrêté du 3 novembre 2014 ne s&#x27;applique PAS aux IOBSP</b> — article 1 er.<br>• Le pont: <b>position ACPR 2013-P-01</b> · <b>mandataire</b> = externalisation (art. 10 q et r) · <b>courtier</b> = non, mais ses opérations relèvent du dispositif de l&#x27;établissement.<br>• <b>Trois niveaux</b>: opérationnels · personnes distinctes · fonction indépendante (contrôle périodique).</p></div>
+<p class="src"><b>Sources vérifiées au 01/12/2026.</b> <i>Arrêté du 3 novembre 2014 relatif au contrôle interne, art. 1 er, 10 (q et r) et 12 — ce dernier modifié par l&#x27;</i> <b>arrêté du 29 juillet 2026</b> <i>, applicable au 2</i> <i>août 2026 · position ACPR 2013-P-01 · code monétaire et financier, art. L. 546-1 et s., L. 546-4, L. 612-1, L. 612-2, L. 612-41, L. 519-6, L. 519-11 à L. 519-17, R. 519-13, R. 519-20 et R.</i> <i>519-24 · loi n° 2021-402 du 8 avril 2021 · arrêté du 1 er décembre 2021 relatif au dossier d&#x27;agrément des associations professionnelles · décision n° 2022-1015 QPC du 21 octobre 2022 ·</i> <i>ACPR, espace pour les intermédiaires (source institutionnelle) · arrêté du 18 juillet 2022, annexe A.</i> <b>À vérifier avant chaque session:</b> <i>la rédaction en vigueur de l&#x27;article 12 de l&#x27;arrêté du 3</i> <i>novembre 2014; la version en vigueur de la position 2013-P-01; la liste des associations professionnelles agréées, publiée par l&#x27;ACPR et évolutive — le module ne la chiffre pas.</i></p>
+</main>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
